@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <h1>Update Your Profile</h1>
+        <p>Keep your information current to maximize skills development opportunities</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('profile') }}" class="profile-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">First Name</label>
+                <input type="text" id="name" name="name" value="{{ user.name or '' }}" placeholder="Enter your first name">
+            </div>
+            <div class="form-group">
+                <label for="surname">Last Name</label>
+                <input type="text" id="surname" name="surname" value="{{ user.surname or '' }}" placeholder="Enter your last name">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" value="{{ user.location or '' }}" placeholder="Enter your location (e.g., East London)">
+            </div>
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" value="{{ user.city or '' }}" placeholder="Enter your city">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="">Select Gender</option>
+                    <option value="Male" {% if user.gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if user.gender == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if user.gender == 'Other' %}selected{% endif %}>Other</option>
+                    <option value="Prefer not to say" {% if user.gender == 'Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" value="{{ user.age or '' }}" placeholder="Enter your age">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="employment_status">Employment Status</label>
+            <select id="employment_status" name="employment_status">
+                <option value="">Select Employment Status</option>
+                <option value="Employed" {% if user.employment_status == 'Employed' %}selected{% endif %}>Employed</option>
+                <option value="Unemployed" {% if user.employment_status == 'Unemployed' %}selected{% endif %}>Unemployed</option>
+                <option value="Student" {% if user.employment_status == 'Student' %}selected{% endif %}>Student</option>
+                <option value="Self-Employed" {% if user.employment_status == 'Self-Employed' %}selected{% endif %}>Self-Employed</option>
+                <option value="Seeking Opportunities" {% if user.employment_status == 'Seeking Opportunities' %}selected{% endif %}>Seeking Opportunities</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="qualifications">Qualifications</label>
+            <textarea id="qualifications" name="qualifications" placeholder="List your qualifications (e.g., Matric, Diploma, Degree, Certifications)">{{ user.qualifications or '' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="skills">Current Skills</label>
+            <textarea id="skills" name="skills" placeholder="List your current skills (e.g., Python, Marketing, Customer Service, Project Management)">{{ user.skills or '' }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ELIDZ Skills Development Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>ELIDZ Skills Portal</h2>
+                </div>
+                <div class="nav-links">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.account_type == 'Admin' %}
+                            <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+                            <a href="{{ url_for('admin_reports') }}">Reports</a>
+                        {% else %}
+                            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                            <a href="{{ url_for('skills_programs') }}">Skills Programs</a>
+                            <a href="{{ url_for('skills_news') }}">Skills News</a>
+                            <a href="{{ url_for('profile') }}">Profile</a>
+                        {% endif %}
+                        <a href="{{ url_for('change_password') }}">Change Password</a>
+                        <a href="{{ url_for('change_email') }}">Change Email</a>
+                        <a href="{{ url_for('logout') }}">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('home') }}">Home</a>
+                        <a href="{{ url_for('skills_news') }}">Skills News</a>
+                        <a href="{{ url_for('skills_programs') }}">Skills Programs</a>
+                        <a href="{{ url_for('login') }}">Login</a>
+                        <a href="{{ url_for('register') }}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="flash-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ELIDZ Skills Development Portal</h3>
+                <p>Empowering individuals through skills development and training opportunities in the East London Industrial Development Zone.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('skills_news') }}">Skills News</a></li>
+                    <li><a href="{{ url_for('skills_programs') }}">Skills Programs</a></li>
+                    {% if not current_user.is_authenticated %}
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                    <li><a href="{{ url_for('register') }}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>East London IDZ, Eastern Cape</p>
+                <p>+27 43 702 8200</p>
+                <p>skills@elidz.co.za</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 East London Industrial Development Zone. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

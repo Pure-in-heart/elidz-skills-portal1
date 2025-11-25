@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Create Program - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-container">
+    <div class="page-header">
+        <h1>Create New Skills Program</h1>
+        <p>Design a new skills development opportunity for the community</p>
+    </div>
+
+    <div class="profile-form">
+        <form method="POST" action="{{ url_for('create_program') }}">
+            <div class="form-section">
+                <h3>Program Basic Information</h3>
+                
+                <div class="form-group">
+                    <label for="title">Program Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Enter program title (e.g., Digital Marketing Fundamentals)">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Program Description *</label>
+                    <textarea id="description" name="description" required rows="5" placeholder="Describe the program, its objectives, and what participants will learn..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Program Category</label>
+                        <select id="category" name="category">
+                            <option value="">Select Category</option>
+                            <option value="Digital Skills">Digital Skills</option>
+                            <option value="Technical Training">Technical Training</option>
+                            <option value="Business Skills">Business Skills</option>
+                            <option value="Soft Skills">Soft Skills</option>
+                            <option value="Vocational Training">Vocational Training</option>
+                            <option value="Entrepreneurship">Entrepreneurship</option>
+                            <option value="Leadership">Leadership</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="Program location (e.g., East London Campus)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Program Requirements & Details</h3>
+                
+                <div class="form-group">
+                    <label for="requirements">Entry Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="4" placeholder="List any prerequisites, qualifications, or experience required..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duration">Program Duration</label>
+                        <input type="text" id="duration" name="duration" placeholder="e.g., 6 weeks, 3 months, 1 year">
+                    </div>
+                    <div class="form-group">
+                        <label for="available_slots">Available Slots</label>
+                        <input type="number" id="available_slots" name="available_slots" placeholder="Number of participants" min="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Program Schedule</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start_date">Start Date</label>
+                        <input type="date" id="start_date" name="start_date">
+                    </div>
+                    <div class="form-group">
+                        <label for="end_date">End Date</label>
+                        <input type="date" id="end_date" name="end_date">
+                    </div>
+                </div>
+                
+                <div class="form-help">
+                    <strong>Note:</strong> Dates are optional but help participants plan their commitment.
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">Create Program</button>
+                <a href="{{ url_for('admin_programs') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="program-preview-card">
+        <h3>💡 Program Creation Tips</h3>
+        <div class="tips-grid">
+            <div class="tip-item">
+                <h4>Clear Titles</h4>
+                <p>Use descriptive titles that clearly indicate the skills being taught.</p>
+            </div>
+            <div class="tip-item">
+                <h4>Detailed Descriptions</h4>
+                <p>Include learning outcomes and benefits to attract the right participants.</p>
+            </div>
+            <div class="tip-item">
+                <h4>Realistic Requirements</h4>
+                <p>Set achievable entry requirements to ensure accessibility.</p>
+            </div>
+            <div class="tip-item">
+                <h4>Engaging Content</h4>
+                <p>Highlight what makes your program unique and valuable.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.program-preview-card {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-top: 3rem;
+    border-left: 6px solid var(--info);
+}
+
+.program-preview-card h3 {
+    color: var(--dark);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-item {
+    background: rgba(255,255,255,0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.tip-item h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.tip-item p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+</style>
+{% endblock %}

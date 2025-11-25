@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Skills News - ELIDZ Skills Portal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Skills Development News</h1>
+    
+    {% if news_items %}
+        <div class="row">
+            {% for news in news_items %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    {% if news.image_url %}
+                    <img src="{{ news.image_url }}" class="card-img-top" alt="{{ news.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ news.title }}</h5>
+                        <p class="card-text">{{ news.content[:150] }}{% if news.content|length > 150 %}...{% endif %}</p>
+                        <small class="text-muted">Published: {{ news.publish_date.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Category: {{ news.category }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            No news articles available at the moment.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

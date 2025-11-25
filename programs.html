@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Skills Programs - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="programs-page-container">
+    <div class="page-header">
+        <h1>Available Skills Development Programs</h1>
+        <p>Browse and apply for skills development programs that match your interests and career goals</p>
+    </div>
+
+    <div class="programs-list">
+        {% for program in programs %}
+        <div class="program-card">
+            <div class="program-header">
+                <h2>{{ program.title }}</h2>
+                {% if program.available_slots %}
+                <span class="program-slots">{{ program.available_slots }} slots available</span>
+                {% endif %}
+            </div>
+            
+            <div class="program-details">
+                <p><strong>Description:</strong> {{ program.description }}</p>
+                
+                {% if program.requirements %}
+                <p><strong>Requirements:</strong> {{ program.requirements }}</p>
+                {% endif %}
+                
+                {% if program.duration %}
+                <p><strong>Duration:</strong> {{ program.duration }}</p>
+                {% endif %}
+                
+                {% if program.start_date %}
+                <p><strong>Start Date:</strong> {{ program.start_date.strftime('%B %d, %Y') }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="program-actions">
+                {% if current_user.is_authenticated and current_user.account_type != 'Admin' %}
+                    <a href="{{ url_for('apply_program', program_id=program.id) }}" class="btn btn-primary">Apply Now</a>
+                {% elif not current_user.is_authenticated %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Apply</a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>No Programs Available</h2>
+            <p>There are currently no skills development programs available. Please check back later for new opportunities.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

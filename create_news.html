@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Create News - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-container">
+    <div class="page-header">
+        <h1>Create News Article</h1>
+        <p>Share important updates and opportunities with the community</p>
+    </div>
+
+    <div class="profile-form">
+        <form method="POST" action="{{ url_for('create_news') }}">
+            <div class="form-section">
+                <h3>Article Information</h3>
+                
+                <div class="form-group">
+                    <label for="title">News Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Enter a compelling news title...">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="">Select Category</option>
+                        <option value="Program Launch">Program Launch</option>
+                        <option value="Opportunity">Opportunity</option>
+                        <option value="Achievement">Achievement</option>
+                        <option value="Partnership">Partnership</option>
+                        <option value="Event">Event</option>
+                        <option value="Update">Update</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">News Content *</label>
+                    <textarea id="content" name="content" required rows="12" placeholder="Write your news article here... You can include details about new programs, success stories, upcoming events, or important announcements."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">Publish News Article</button>
+                <a href="{{ url_for('admin_news') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="news-guide-card">
+        <h3>📝 News Writing Guide</h3>
+        <div class="guide-tips">
+            <div class="tip">
+                <h4>Engaging Headlines</h4>
+                <p>Create titles that grab attention and clearly communicate the main point.</p>
+            </div>
+            <div class="tip">
+                <h4>Clear Structure</h4>
+                <p>Start with the most important information, then provide details and context.</p>
+            </div>
+            <div class="tip">
+                <h4>Call to Action</h4>
+                <p>Tell readers what they should do next (apply, register, learn more, etc.).</p>
+            </div>
+            <div class="tip">
+                <h4>Relevant Content</h4>
+                <p>Focus on information that matters to skills seekers and the community.</p>
+            </div>
+        </div>
+        
+        <div class="news-examples">
+            <h4>Example News Topics:</h4>
+            <ul>
+                <li>New skills program launches</li>
+                <li>Success stories from program graduates</li>
+                <li>Partnership announcements with industry</li>
+                <li>Upcoming workshops and events</li>
+                <li>Scholarship and funding opportunities</li>
+                <li>Industry trends and insights</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+.news-guide-card {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-top: 3rem;
+    border-left: 6px solid var(--warning);
+}
+
+.news-guide-card h3 {
+    color: var(--dark);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.guide-tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.tip {
+    background: rgba(255,255,255,0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.tip h4 {
+    color: var(--warning);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.tip p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.news-examples {
+    background: rgba(255,255,255,0.9);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.news-examples h4 {
+    color: var(--dark);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.news-examples ul {
+    list-style: none;
+    padding: 0;
+}
+
+.news-examples li {
+    color: #666;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.news-examples li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--warning);
+    font-weight: bold;
+}
+</style>
+{% endblock %}

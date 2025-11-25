@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Welcome, {% if user.name %}{{ user.name }}{% else %}{{ user.email }}{% endif %}!</h1>
+        <p>Your Skills Development Portal Dashboard</p>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Account Type</h3>
+            <p class="stat-value">{{ user.account_type }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Skills Programs Applied</h3>
+            <p class="stat-value">{{ applications|length }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Last Login</h3>
+            <p class="stat-value">
+                {% if user.last_login %}
+                    {{ user.last_login.strftime('%Y-%m-%d %H:%M') }}
+                {% else %}
+                    First login
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('skills_programs') }}" class="btn btn-primary">Browse Skills Programs</a>
+        <a href="{{ url_for('profile') }}" class="btn btn-secondary">Update Profile</a>
+        <a href="{{ url_for('skills_news') }}" class="btn btn-secondary">Read Skills News</a>
+    </div>
+
+    {% if applications %}
+    <div class="applications-section">
+        <h2>Your Skills Program Applications</h2>
+        <div class="applications-list">
+            {% for application in applications %}
+            <div class="application-card">
+                <h3>{{ application.program.title }}</h3>
+                <p><strong>Application Date:</strong> {{ application.application_date.strftime('%Y-%m-%d') }}</p>
+                <p><strong>Status:</strong> <span class="status-{{ application.status.lower() }}">{{ application.status }}</span></p>
+                {% if application.motivation_letter %}
+                <p><strong>Motivation:</strong> {{ application.motivation_letter[:100] }}...</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No Applications Yet</h2>
+        <p>You haven't applied to any skills development programs yet. Browse available programs and start your skills journey today!</p>
+        <a href="{{ url_for('skills_programs') }}" class="btn btn-primary">Explore Skills Programs</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

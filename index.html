@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to ELIDZ Skills Development Portal</h1>
+        <p>Empowering individuals through skills development and training opportunities in the East London Industrial Development Zone. Enhance your skills, advance your career, and contribute to economic growth.</p>
+        <div class="hero-buttons">
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Start Your Skills Journey</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+            {% else %}
+                <a href="{{ url_for('skills_programs') }}" class="btn btn-primary">Browse Skills Programs</a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Go to Dashboard</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2>Develop Your Skills for Tomorrow's Opportunities</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Skills Programs</h3>
+                <p>Access various skills development programs designed to enhance your employability and technical capabilities.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Career Advancement</h3>
+                <p>Gain valuable skills that open doors to new career opportunities within the ELIDZ and beyond.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Industry-Relevant Training</h3>
+                <p>Receive training aligned with current industry demands and future economic trends.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="news-section">
+    <div class="container">
+        <h2>Latest Skills Development News</h2>
+        <div class="news-grid">
+            {% for news in recent_news %}
+            <div class="news-card">
+                <h3>{{ news.title }}</h3>
+                <p class="news-date">{{ news.publish_date.strftime('%B %d, %Y') }}</p>
+                <p>{{ news.content[:150] }}...</p>
+                <a href="{{ url_for('skills_news') }}" class="btn btn-secondary">Read More</a>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="news-actions">
+            <a href="{{ url_for('skills_news') }}" class="btn btn-primary">View All News</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

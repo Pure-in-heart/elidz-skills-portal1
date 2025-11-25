@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-container">
+    <div class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage the ELIDZ Skills Development Portal</p>
+    </div>
+
+    <div class="admin-stats">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p class="stat-value">{{ total_users }}</p>
+            <small>Registered skills seekers</small>
+        </div>
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <p class="stat-value">{{ total_applications }}</p>
+            <small>Program applications</small>
+        </div>
+        <div class="stat-card">
+            <h3>Pending Applications</h3>
+            <p class="stat-value">{{ pending_applications }}</p>
+            <small>Awaiting review</small>
+        </div>
+        <div class="stat-card">
+            <h3>Active Programs</h3>
+            <p class="stat-value">{{ skills_programs_count }}</p>
+            <small>Skills programs</small>
+        </div>
+        <div class="stat-card">
+            <h3>News Articles</h3>
+            <p class="stat-value">{{ active_news }}</p>
+            <small>Published news</small>
+        </div>
+    </div>
+
+    <!-- Demographics Section -->
+    <div class="admin-stats-grid">
+        <div class="chart-container">
+            <h3>👥 Users by City</h3>
+            <div class="chart-content">
+                {% if users_by_city %}
+                <div class="demographic-chart">
+                    {% for city, count in users_by_city.items() %}
+                    <div class="chart-bar">
+                        <div class="bar-label">{{ city or 'Not specified' }}</div>
+                        <div class="bar-container">
+                            <div class="bar-fill chart-color-{{ loop.index % 5 + 1 }}" 
+                                 style="width: {{ (count / total_users * 100) if total_users > 0 else 0 }}%">
+                                <span class="bar-value">{{ count }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No city data available yet</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3>⚧ Gender Distribution</h3>
+            <div class="chart-content">
+                {% if users_by_gender %}
+                <div class="pie-chart-container">
+                    {% for gender, count in users_by_gender.items() %}
+                    <div class="pie-segment">
+                        <div class="segment-color chart-color-{{ loop.index % 5 + 1 }}"></div>
+                        <div class="segment-label">{{ gender or 'Not specified' }}</div>
+                        <div class="segment-value">{{ count }} ({{ "%.1f"|format((count / total_users * 100) if total_users > 0 else 0) }}%)</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No gender data available yet</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3>📊 Age Groups</h3>
+            <div class="chart-content">
+                {% if users_by_age %}
+                <div class="age-chart">
+                    {% for age_group, count in users_by_age.items() %}
+                    <div class="age-bar">
+                        <div class="age-label">{{ age_group }}</div>
+                        <div class="age-bar-container">
+                            <div class="age-bar-fill chart-color-{{ loop.index % 5 + 1 }}" 
+                                 style="width: {{ (count / total_users * 100) if total_users > 0 else 0 }}%">
+                            </div>
+                        </div>
+                        <div class="age-count">{{ count }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No age data available yet</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-actions">
+        <div class="action-card">
+            <h3>📋 User Management</h3>
+            <p>View and manage registered users and their profiles</p>
+            <a href="{{ url_for('admin_reports') }}" class="btn btn-primary">Manage Users</a>
+        </div>
+        
+        <div class="action-card">
+            <h3>📈 Reports & Analytics</h3>
+            <p>Generate detailed demographic and activity reports</p>
+            <a href="{{ url_for('admin_reports') }}" class="btn btn-primary">View Reports</a>
+        </div>
+        
+        <div class="action-card">
+            <h3>🎓 Program Management</h3>
+            <p>Create and manage skills development programs</p>
+            <a href="{{ url_for('admin_programs') }}" class="btn btn-success">Manage Programs</a>
+        </div>
+        
+        <div class="action-card">
+            <h3>📰 News Management</h3>
+            <p>Publish and manage skills development news</p>
+            <a href="{{ url_for('admin_news') }}" class="btn btn-info">Manage News</a>
+        </div>
+    </div>
+
+    <div class="recent-activity">
+        <h2>Recent Activity</h2>
+        <div class="activity-list">
+            <div class="activity-item">
+                <p><strong>System:</strong> Dashboard loaded successfully</p>
+                <span class="activity-time">{{ now.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+            <div class="activity-item">
+                <p><strong>Statistics:</strong> Showing data for {{ total_users }} users</p>
+                <span class="activity-time">{{ now.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.demographic-chart, .age-chart {
+    margin-top: 1rem;
+}
+
+.chart-bar, .age-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.bar-label, .age-label {
+    min-width: 120px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.bar-container, .age-bar-container {
+    flex: 1;
+    background: #f1f3f4;
+    border-radius: 10px;
+    height: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-fill, .age-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.bar-value {
+    color: white;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+.age-count {
+    min-width: 40px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.pie-chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.pie-segment {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.segment-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.segment-label {
+    flex: 1;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.segment-value {
+    font-weight: 600;
+    color: #666;
+}
+
+.chart-content {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 2rem;
+}
+</style>
+
+<script>
+// Animate chart bars on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const bars = document.querySelectorAll('.bar-fill, .age-bar-fill');
+    bars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 100);
+    });
+});
+</script>
+{% endblock %}

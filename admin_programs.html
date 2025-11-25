@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Programs - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-container">
+    <div class="page-header">
+        <h1>Manage Skills Programs</h1>
+        <p>Create, edit, and manage skills development programs</p>
+    </div>
+
+    <div class="admin-actions">
+        <div class="action-card">
+            <h3>Create New Program</h3>
+            <p>Add a new skills development program to the portal</p>
+            <a href="{{ url_for('create_program') }}" class="btn btn-primary">Create Program</a>
+        </div>
+        
+        <div class="action-card">
+            <h3>Program Statistics</h3>
+            <p>View applications and engagement metrics</p>
+            <button class="btn btn-secondary" onclick="showStats()">View Stats</button>
+        </div>
+    </div>
+
+    <div class="admin-list">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2>All Skills Programs ({{ programs|length }})</h2>
+                <div class="admin-badge">{{ programs|length }} programs</div>
+            </div>
+
+            {% if programs %}
+            <div class="programs-grid">
+                {% for program in programs %}
+                <div class="program-card" style="margin-bottom: 2rem;">
+                    <div class="program-header">
+                        <h3>{{ program.title }}</h3>
+                        <div class="program-slots">
+                            {% if program.is_active %}
+                                Active • {{ program.available_slots }} slots
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="program-details">
+                        <p><strong>Description:</strong> {{ program.description }}</p>
+                        {% if program.requirements %}
+                        <p><strong>Requirements:</strong> {{ program.requirements }}</p>
+                        {% endif %}
+                        {% if program.duration %}
+                        <p><strong>Duration:</strong> {{ program.duration }}</p>
+                        {% endif %}
+                        {% if program.category %}
+                        <p><strong>Category:</strong> {{ program.category }}</p>
+                        {% endif %}
+                        {% if program.location %}
+                        <p><strong>Location:</strong> {{ program.location }}</p>
+                        {% endif %}
+                        {% if program.start_date %}
+                        <p><strong>Start Date:</strong> {{ program.start_date.strftime('%B %d, %Y') }}</p>
+                        {% endif %}
+                        <p><strong>Created:</strong> {{ program.created_at.strftime('%B %d, %Y') }}</p>
+                        <p><strong>Applications:</strong> {{ program.applications|length }}</p>
+                    </div>
+                    
+                    <div class="admin-actions-inline">
+                        <a href="{{ url_for('delete_program', program_id=program.id) }}" 
+                           class="btn btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this program? This action cannot be undone.')">
+                            Delete Program
+                        </a>
+                        <span class="btn btn-secondary" style="cursor: not-allowed;">
+                            Edit Program
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h2>No Programs Created Yet</h2>
+                <p>Start by creating your first skills development program to help users enhance their skills.</p>
+                <a href="{{ url_for('create_program') }}" class="btn btn-primary">Create First Program</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function showStats() {
+    alert('Program statistics feature will be implemented in the next version. This will show:\n\n• Applications per program\n• Completion rates\n• User engagement metrics\n• Program popularity');
+}
+</script>
+
+<style>
+.programs-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.program-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    border-left: 6px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.program-card:nth-child(2n) {
+    border-left-color: var(--secondary);
+}
+
+.program-card:nth-child(3n) {
+    border-left-color: var(--success);
+}
+</style>
+{% endblock %}

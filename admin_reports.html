@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Reports - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="admin-reports-container">
+    <div class="page-header">
+        <h1>User Reports & Analytics</h1>
+        <p>Comprehensive demographic and activity reports for skills development portal users</p>
+    </div>
+
+    <div class="reports-controls">
+        <button id="refreshStats" class="btn btn-primary">Refresh Statistics</button>
+        <button id="exportData" class="btn btn-secondary">Export Data</button>
+    </div>
+
+    <div class="stats-overview" id="statsOverview">
+        <div class="loading">Loading statistics...</div>
+    </div>
+
+    <div class="users-table-section">
+        <h2>Registered Users</h2>
+        <div class="table-container">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>City</th>
+                        <th>Gender</th>
+                        <th>Age</th>
+                        <th>Employment Status</th>
+                        <th>Last Login</th>
+                        <th>Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>
+                            {% if user.name and user.surname %}
+                                {{ user.name }} {{ user.surname }}
+                            {% else %}
+                                Not provided
+                            {% endif %}
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.city or 'Not provided' }}</td>
+                        <td>{{ user.gender or 'Not provided' }}</td>
+                        <td>{{ user.age or 'Not provided' }}</td>
+                        <td>{{ user.employment_status or 'Not provided' }}</td>
+                        <td>
+                            {% if user.last_login %}
+                                {{ user.last_login.strftime('%Y-%m-%d %H:%M') }}
+                            {% else %}
+                                Never
+                            {% endif %}
+                        </td>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load statistics
+    loadUserStats();
+    
+    // Refresh stats button
+    document.getElementById('refreshStats').addEventListener('click', loadUserStats);
+    
+    // Export data button
+    document.getElementById('exportData').addEventListener('click', function() {
+        alert('Export functionality will be implemented in the next version.');
+    });
+});
+
+function loadUserStats() {
+    fetch('/admin/api/user-stats')
+        .then(response => response.json())
+        .then(data => {
+            const statsHtml = `
+                <div class="stats-grid">
+                    <div class="stat-card large">
+                        <h3>Total Users</h3>
+                        <p class="stat-value">${data.total_users}</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Users by City</h3>
+                        <div class="stat-details">
+                            ${Object.entries(data.users_by_city).map(([city, count]) => 
+                                `<p>${city || 'Not specified'}: ${count}</p>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Users by Gender</h3>
+                        <div class="stat-details">
+                            ${Object.entries(data.users_by_gender).map(([gender, count]) => 
+                                `<p>${gender || 'Not specified'}: ${count}</p>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Employment Status</h3>
+                        <div class="stat-details">
+                            ${Object.entries(data.users_by_employment).map(([status, count]) => 
+                                `<p>${status || 'Not specified'}: ${count}</p>`
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('statsOverview').innerHTML = statsHtml;
+        })
+        .catch(error => {
+            console.error('Error loading stats:', error);
+            document.getElementById('statsOverview').innerHTML = '<div class="error">Error loading statistics</div>';
+        });
+}
+</script>
+{% endblock %}

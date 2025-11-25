@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for {{ program.title }} - ELIDZ Skills Development Portal{% endblock %}
+
+{% block content %}
+<div class="apply-program-container">
+    <div class="page-header">
+        <h1>Apply for: {{ program.title }}</h1>
+        <p>Complete your application for this skills development program</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('apply_program', program_id=program.id) }}" enctype="multipart/form-data" class="application-form">
+        <div class="form-section">
+            <h3>🎯 Program Information</h3>
+            <div class="program-preview">
+                <p><strong>Description:</strong> {{ program.description }}</p>
+                {% if program.requirements %}
+                <p><strong>Requirements:</strong> {{ program.requirements }}</p>
+                {% endif %}
+                {% if program.duration %}
+                <p><strong>Duration:</strong> {{ program.duration }}</p>
+                {% endif %}
+                {% if program.start_date %}
+                <p><strong>Start Date:</strong> {{ program.start_date.strftime('%B %d, %Y') }}</p>
+                {% endif %}
+                {% if program.available_slots %}
+                <p><strong>Available Slots:</strong> {{ program.available_slots }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>📝 Application Details</h3>
+            
+            <div class="form-group">
+                <label for="motivation_letter">Motivation Letter *</label>
+                <textarea id="motivation_letter" name="motivation_letter" required 
+                          placeholder="Explain why you are interested in this skills development program, your career goals, and how this program will help you achieve them..." 
+                          rows="8"></textarea>
+                <small>This is your opportunity to showcase your enthusiasm and alignment with the program</small>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>📎 Required Documents</h3>
+            <p class="form-help">Please upload the following required documents to complete your application</p>
+            
+            <div class="document-upload">
+                <div class="file-input-group">
+                    <label for="resume">Resume/Curriculum Vitae (CV) *</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+                    <small>Upload your updated resume or CV (PDF, DOC, DOCX, JPG, PNG)</small>
+                </div>
+
+                <div class="file-input-group">
+                    <label for="id_document">ID Document *</label>
+                    <input type="file" id="id_document" name="id_document" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+                    <small>Upload a clear copy of your ID document, passport, or driver's license</small>
+                </div>
+
+                <div class="file-input-group">
+                    <label for="qualifications">Qualifications Certificates</label>
+                    <input type="file" id="qualifications" name="qualifications" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                    <small>Upload copies of your qualification certificates (Matric, Diplomas, Degrees, etc.)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>📁 Additional Supporting Documents</h3>
+            <p class="form-help">You can upload additional documents that support your application (optional)</p>
+            
+            <div class="document-upload">
+                <div class="file-input-group">
+                    <label for="additional_documents">Additional Documents</label>
+                    <input type="file" id="additional_documents" name="additional_documents" 
+                           accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple>
+                    <small>You can select multiple files. Supported formats: PDF, DOC, DOCX, JPG, PNG</small>
+                </div>
+                
+                <div class="additional-docs-tips">
+                    <h4>Suggested Additional Documents:</h4>
+                    <ul>
+                        <li>Reference letters</li>
+                        <li>Certificates of completion for other courses</li>
+                        <li>Portfolio of work (for creative/technical programs)</li>
+                        <li>Proof of previous work experience</li>
+                        <li>Any other relevant certifications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="application-checklist">
+            <h3>✅ Application Checklist</h3>
+            <div class="checklist-items">
+                <div class="checklist-item">
+                    <input type="checkbox" id="check_motivation" required>
+                    <label for="check_motivation">I have written a complete motivation letter</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check_resume" required>
+                    <label for="check_resume">I have uploaded my updated resume/CV</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check_id" required>
+                    <label for="check_id">I have uploaded my ID document</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check_accurate" required>
+                    <label for="check_accurate">All information provided is accurate and complete</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Submit Application</button>
+            <a href="{{ url_for('skills_programs') }}" class="btn btn-secondary">Cancel Application</a>
+        </div>
+    </form>
+</div>
+
+<style>
+.additional-docs-tips {
+    background: rgba(52, 152, 219, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    border-left: 4px solid var(--primary);
+}
+
+.additional-docs-tips h4 {
+    color: var(--dark);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.additional-docs-tips ul {
+    list-style: none;
+    padding: 0;
+}
+
+.additional-docs-tips li {
+    color: #555;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.additional-docs-tips li:before {
+    content: "📄";
+    position: absolute;
+    left: 0;
+}
+
+.application-checklist {
+    background: linear-gradient(135deg, #e8f7ee 0%, #d1f2e0 100%);
+    padding: 2rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+    border-left: 6px solid var(--success);
+}
+
+.application-checklist h3 {
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.checklist-items {
+    display: grid;
+    gap: 1rem;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.8);
+    border-radius: 8px;
+}
+
+.checklist-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+}
+
+.checklist-item label {
+    margin: 0;
+    font-weight: 600;
+    color: var(--dark);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.application-form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    form.addEventListener('submit', function(e) {
+        const requiredFiles = ['resume', 'id_document'];
+        let allFilesUploaded = true;
+        
+        requiredFiles.forEach(fieldName => {
+            const fileInput = document.getElementById(fieldName);
+            if (!fileInput.files.length) {
+                allFilesUploaded = false;
+                alert(`Please upload your ${fieldName.replace('_', ' ')}`);
+            }
+        });
+        
+        if (!allFilesUploaded) {
+            e.preventDefault();
+        }
+    });
+    
+    // File input styling
+    const fileInputs = document.querySelectorAll('input[type="file"]');
+    fileInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const files = this.files;
+            const nextElement = this.nextElementSibling;
+            
+            if (files.length > 0) {
+                if (files.length === 1) {
+                    nextElement.textContent = `Selected: ${files[0].name}`;
+                } else {
+                    nextElement.textContent = `Selected: ${files.length} files`;
+                }
+                nextElement.style.color = '#27ae60';
+                nextElement.style.fontWeight = '600';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
